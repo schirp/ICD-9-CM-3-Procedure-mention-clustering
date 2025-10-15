@@ -1,1 +1,49 @@
 theme: jekyll-theme-slate
+
+# Exclude heavy data/notebooks/models from the published site output
+# This dramatically reduces the generated site size and user download times.
+exclude:
+  # Large data directories
+  - 181204/
+
+  # Heavy file types anywhere in the repo
+  - "**/*.ipynb"
+  - "**/*.csv"
+  - "**/*.xls"
+  - "**/*.xlsx"
+  - "**/*.model"
+
+  # Specific large text assets not needed for the site
+  - segment.txt
+  - high_freq.txt
+  - "find word.txt"
+  - match-labeled_ICD9-CM3_test.xlsx
+
+# Build-time optimizations
+plugins:
+  - jekyll-minifier
+  - jekyll-sitemap
+
+jekyll-minifier:
+  exclude: ["**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.gif", "**/*.webp", "**/*.svg", "**/*.ico"]
+  remove_comments: true
+  remove_intertag_spaces: true
+  remove_multi_spaces: true
+  remove_blank_lines: true
+  compress_css: true
+  compress_javascript: true
+  simple_doctype: true
+  strip_protocol: true
+  exclude_consecutive_brs: true
+
+sass:
+  style: compressed
+
+## SEO and sitemap help crawlers (indirectly improves perceived performance)
+url: "https://example.com"
+title: "ICD-9-CM-3 Clustering"
+description: "Project notes and outputs"
+
+# Note: GitHub Pages only supports a whitelisted set of plugins.
+# If building on GitHub Pages, use GitHub Actions to build the site
+# with these plugins, then deploy the generated `_site`.
